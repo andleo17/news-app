@@ -1,0 +1,62 @@
+---
+import type {
+  GetFeaturedArticlesQuery,
+  GetFeaturedArticlesQueryVariables,
+} from "~/gql/graphql";
+
+import { gql } from "@apollo/client/core";
+
+import FeaturedNewsMainItem from "./featured-news-main-item.astro";
+import FeaturedNewsItem from "./featured-news-item.astro";
+
+import { client } from "~/lib/apollo-client";
+
+const response = await client.query<
+  GetFeaturedArticlesQuery,
+  GetFeaturedArticlesQueryVariables
+>({
+  query: gql`
+    query GetFeaturedArticles(
+      $articlesFilters: ArticleFiltersInput
+      $articlesPagination: PaginationArg
+      $articlesSort: [String]
+    ) {
+      articles(
+        filters: $articlesFilters
+        pagination: $articlesPagination
+        sort: $articlesSort
+      ) {
+        slug
+        title
+        updatedAt
+        category {
+          slug
+          name
+        }
+        cover {
+          url
+          alternativeText
+        }
+      }
+    }
+  `,
+  variables: {
+    articlesFilters: {
+      updatedAt: {
+        gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+      },
+      isFeatured: { eq: true },
+      isMain: { eq: false },
+    },
+    articlesPagination: { limit: 2 },
+    articlesSort: ["updatedAt:desc"],
+  },
+});
+
+const data = response.data.articles;
+---
+
+<div class="grid gap-6 lg:grid-cols-3 lg:grid-rows-2">
+  <FeaturedNewsMainItem />
+  {data.map((article) => <FeaturedNewsItem article={article} />)}
+</div>

@@ -1,0 +1,43 @@
+---
+import { Calendar } from "lucide-react";
+
+import { Card, CardContent, CardHeader } from "~/components/ui/card";
+import { Badge } from "~/components/ui/badge";
+
+import type { GetArticlesQuery } from "~/gql/graphql";
+
+type Props = {
+  article: GetArticlesQuery["articles"][0];
+};
+
+const article = Astro.props.article!;
+---
+
+<Card>
+  <CardHeader className="flex flex-row items-center justify-between">
+    <div class="flex flex-row items-center gap-2">
+      <Calendar className="h-4 w-4" />
+      <time
+        class="text-sm font-medium text-muted-foreground"
+        datetime={article.updatedAt}
+        >{new Date(article.updatedAt).toLocaleDateString()}</time
+      >
+    </div>
+    <Badge variant="secondary">{article.category?.name ?? "Destacado"}</Badge>
+  </CardHeader>
+  <CardContent>
+    <a href={`/${article.category?.slug}/${article.slug}`}>
+      <img
+        src={new URL(article.cover?.url, import.meta.env.STRAPI_URL).href}
+        alt={article.cover?.alternativeText}
+        class="h-48 w-full object-cover rounded-md"
+      />
+    </a>
+    <a
+      href={`/${article.category?.slug}/${article.slug}`}
+      class="block mt-4 text-lg font-semibold hover:underline"
+    >
+      <h2>{article.title}</h2>
+    </a>
+  </CardContent>
+</Card>

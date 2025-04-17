@@ -1,0 +1,25 @@
+---
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "~/components/ui/card";
+import Layout from "~/layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="container max-w-2xl mx-auto px-4 mt-8">
+    <Card>
+      <CardHeader>
+        <CardTitle>Sobre Nosotros</CardTitle>
+        <CardDescription>
+          Nuestra misión es informar sobre los hechos lo más reales y pronto posibles en la región de Lambayeque.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p class="mb-2">
+          Somos un equipo comprometido con la veracidad, la ética periodística y la transparencia.
+        </p>
+        <p>
+          Buscamos mantener informada a nuestra comunidad sobre los acontecimientos más relevantes de la región.
+        </p>
+      </CardContent>
+    </Card>
+  </main>
+</Layout>

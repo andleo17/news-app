@@ -1,0 +1,21 @@
+---
+import { Card, CardHeader, CardTitle, CardContent } from "~/components/ui/card";
+import Layout from "~/layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="container max-w-2xl mx-auto px-4 mt-8">
+    <Card>
+      <CardHeader>
+        <CardTitle>Contacto</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <ul class="space-y-2">
+          <li><span class="font-semibold">Email:</span> contacto@noticiaslambayeque.com</li>
+          <li><span class="font-semibold">Teléfono:</span> +51 999 888 777</li>
+          <li><span class="font-semibold">Dirección:</span> Calle Principal 123, Chiclayo, Lambayeque</li>
+        </ul>
+      </CardContent>
+    </Card>
+  </main>
+</Layout>

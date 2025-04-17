@@ -1,0 +1,96 @@
+---
+import type {
+  GetMainArticleQuery,
+  GetMainArticleQueryVariables,
+} from "~/gql/graphql";
+
+import { gql } from "@apollo/client/core";
+import { Calendar } from "lucide-react";
+
+import { Badge } from "~/components/ui/badge";
+
+import { client } from "~/lib/apollo-client";
+
+const response = await client.query<
+  GetMainArticleQuery,
+  GetMainArticleQueryVariables
+>({
+  query: gql`
+    query GetMainArticle(
+      $articlesFilters: ArticleFiltersInput
+      $articlesPagination: PaginationArg
+      $articlesSort: [String]
+    ) {
+      articles(
+        filters: $articlesFilters
+        pagination: $articlesPagination
+        sort: $articlesSort
+      ) {
+        slug
+        title
+        description
+        updatedAt
+        category {
+          slug
+          name
+        }
+        author {
+          fullName
+        }
+        cover {
+          url
+          alternativeText
+          caption
+        }
+      }
+    }
+  `,
+  variables: {
+    articlesFilters: {
+      updatedAt: {
+        gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+      },
+      isMain: { eq: true },
+    },
+    articlesPagination: { limit: 1 },
+    articlesSort: ["updatedAt:desc"],
+  },
+});
+
+const article = response.data.articles[0]!;
+---
+
+<div class="relative overflow-hidden rounded-lg lg:col-span-2 lg:row-span-2">
+  <img
+    src={new URL(article.cover?.url, import.meta.env.STRAPI_URL).href}
+    alt={article.cover?.alternativeText}
+    class="w-full h-full object-cover"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent">
+  </div>
+  <div class="absolute bottom-0 text-white p-6">
+    <div class="flex items-center gap-2 mb-2">
+      <a href={`/${article.category?.slug}`}>
+        <Badge>
+          {article.category?.name ?? "Destacado"}
+        </Badge>
+      </a>
+      <div class="flex items-center text-xs">
+        <Calendar className="mr-1 h-3 w-3" />
+        <time datetime={article.updatedAt}
+          >{new Date(article.updatedAt).toLocaleDateString()}</time
+        >
+      </div>
+    </div>
+    <a
+      href={`/${article.category?.slug}/${article.slug}`}
+      class="hover:underline"
+    >
+      <h2 class="mb-2 text-2xl font-bold md:text-3xl">{article.title}</h2>
+    </a>
+    <p class="mb-2 line-clamp-2 text-sm text-gray-200">{article.description}</p>
+    <small class="text-sm font-medium text-secondary"
+      >{article.author?.fullName}</small
+    >
+  </div>
+</div>
