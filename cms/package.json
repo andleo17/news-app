@@ -17,21 +17,23 @@
   },
   "dependencies": {
     "@strapi/plugin-cloud": "5.11.2",
+    "@strapi/plugin-graphql": "^5.12.4",
     "@strapi/plugin-users-permissions": "5.11.2",
     "@strapi/strapi": "5.11.2",
-    "fs-extra": "^10.0.0",
-    "mime-types": "^2.1.27",
+    "fs-extra": "^10.1.0",
+    "mime-types": "^2.1.35",
     "pg": "8.8.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "styled-components": "^6.0.0"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0",
+    "strapi-plugin-required-relation-field": "^0.3.0",
+    "styled-components": "^6.1.17"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "typescript": "^5"
+    "@types/node": "^20.17.30",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "typescript": "^5.8.3"
   },
   "engines": {
     "node": ">=18.0.0 <=22.x.x",
@@ -43,10 +45,14 @@
   "packageManager": "pnpm@10.4.0+sha512.6b849d0787d97f8f4e1f03a9b8ff8f038e79e153d6f11ae539ae7c435ff9e796df6a862c991502695c7f9e8fac8aeafc1ac5a8dab47e36148d183832d886dd52",
   "pnpm": {
     "onlyBuiltDependencies": [
+      "@apollo/protobufjs",
       "@swc/core",
       "core-js-pure",
       "esbuild",
       "sharp"
+    ],
+    "ignoredBuiltDependencies": [
+      "@apollo/protobufjs"
     ]
   }
 }
