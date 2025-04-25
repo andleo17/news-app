@@ -1,5 +1,11 @@
 ---
+import type { GetCategoriesQuery } from "~/gql/graphql";
+
 import { Bell, Search } from "lucide-react";
+
+import { gql } from "@apollo/client/core";
+
+import { client } from "~/lib/apollo-client";
 
 import { Button } from "./ui/button";
 import { NavMenu } from "./nav-menu";
@@ -11,6 +17,19 @@ type Props = {
 };
 
 const { title, navItems } = Astro.props;
+
+const response = await client.query<GetCategoriesQuery>({
+  query: gql`
+    query GetCategories {
+      categories {
+        slug
+        name
+      }
+    }
+  `,
+});
+
+const categories = response?.data?.categories ?? [];
 ---
 
 <header
@@ -19,7 +38,9 @@ const { title, navItems } = Astro.props;
     "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
   ]}
 >
-  <div class="container max-w-7xl mx-auto px-4 flex h-16 items-center justify-between py-4 lg:px-0">
+  <div
+    class="container max-w-7xl mx-auto px-4 flex justify-between items-center h-16 lg:px-0"
+  >
     <Logo title={title} />
     <NavMenu items={navItems} />
     <div class="flex items-center gap-2">
@@ -33,5 +54,18 @@ const { title, navItems } = Astro.props;
       </Button>
       <Button className="hidden md:flex">Suscribirse</Button>
     </div>
+  </div>
+  <div
+    class="container max-w-7xl mx-auto p-4 flex justify-between items-center lg:px-0"
+  >
+    {
+      categories
+        .filter((category) => category !== null)
+        .map((category) => (
+          <a href={`/${category.slug}`} class="hover:underline">
+            {category.name}
+          </a>
+        ))
+    }
   </div>
 </header>

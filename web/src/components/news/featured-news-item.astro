@@ -4,6 +4,7 @@ import type { GetFeaturedArticlesQuery } from "~/gql/graphql";
 import { Calendar } from "lucide-react";
 
 import { Badge } from "~/components/ui/badge";
+import { STRAPI_URL } from "~/lib/constants";
 
 type Props = {
   article: GetFeaturedArticlesQuery["articles"][0];
@@ -14,7 +15,7 @@ const article = Astro.props.article!;
 
 <div class="relative overflow-hidden rounded-lg">
   <img
-    src={new URL(article.cover?.url, import.meta.env.STRAPI_URL).href}
+    src={new URL(article.cover?.url, STRAPI_URL).href}
     alt={article.cover?.alternativeText}
     class="w-full object-cover"
   />

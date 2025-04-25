@@ -1,10 +1,11 @@
 import { ApolloClient, InMemoryCache } from "@apollo/client/core";
+import { STRAPI_API_URL, STRAPI_TOKEN } from "./constants";
 
 const client = new ApolloClient({
-  uri: import.meta.env.STRAPI_API_URL,
+  uri: STRAPI_API_URL,
   cache: new InMemoryCache(),
   headers: {
-    Authorization: `Bearer ${import.meta.env.STRAPI_TOKEN}`,
+    Authorization: `Bearer ${STRAPI_TOKEN}`,
   },
 });
 

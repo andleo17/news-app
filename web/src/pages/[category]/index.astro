@@ -1,0 +1,59 @@
+---
+import type {
+  GetArticlesByCategoryQuery,
+  GetArticlesByCategoryQueryVariables,
+} from "~/gql/graphql";
+
+import { gql } from "@apollo/client/core";
+
+import NewsCard from "~/components/news/news-card.astro";
+import Layout from "~/layouts/Layout.astro";
+import { client } from "~/lib/apollo-client";
+
+const response = await client.query<
+  GetArticlesByCategoryQuery,
+  GetArticlesByCategoryQueryVariables
+>({
+  query: gql`
+    query GetArticlesByCategory(
+      $articlesFilters: ArticleFiltersInput
+      $articlesSort: [String]
+    ) {
+      articles(filters: $articlesFilters, sort: $articlesSort) {
+        slug
+        title
+        updatedAt
+        category {
+          slug
+          name
+        }
+        cover {
+          url
+          alternativeText
+        }
+      }
+    }
+  `,
+  variables: {
+    articlesFilters: {
+      category: {
+        slug: { eq: Astro.params.category },
+      },
+    },
+    articlesSort: ["updatedAt:desc"],
+  },
+});
+
+const data = response?.data?.articles ?? [];
+---
+
+<Layout>
+  <main class="container max-w-7xl mx-auto px-4 mt-4 lg:px-0">
+    <h1 class="text-2xl font-bold tracking-tight">
+      {data[0]?.category?.name ?? Astro.params.category}
+    </h1>
+    <section class="mt-6 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {data.map((article) => <NewsCard article={article} />)}
+    </section>
+  </main>
+</Layout>

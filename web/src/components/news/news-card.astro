@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader } from "~/components/ui/card";
 import { Badge } from "~/components/ui/badge";
 
 import type { GetArticlesQuery } from "~/gql/graphql";
+import { STRAPI_URL } from "~/lib/constants";
 
 type Props = {
   article: GetArticlesQuery["articles"][0];
@@ -28,7 +29,7 @@ const article = Astro.props.article!;
   <CardContent>
     <a href={`/${article.category?.slug}/${article.slug}`}>
       <img
-        src={new URL(article.cover?.url, import.meta.env.STRAPI_URL).href}
+        src={new URL(article.cover?.url, STRAPI_URL).href}
         alt={article.cover?.alternativeText}
         class="h-48 w-full object-cover rounded-md"
       />

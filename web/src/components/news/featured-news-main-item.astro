@@ -10,6 +10,7 @@ import { Calendar } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 
 import { client } from "~/lib/apollo-client";
+import { STRAPI_URL } from "~/lib/constants";
 
 const response = await client.query<
   GetMainArticleQuery,
@@ -57,40 +58,43 @@ const response = await client.query<
   },
 });
 
-const article = response.data.articles[0]!;
+const article = response?.data?.articles.at(0) ?? null;
 ---
 
-<div class="relative overflow-hidden rounded-lg lg:col-span-2 lg:row-span-2">
-  <img
-    src={new URL(article.cover?.url, import.meta.env.STRAPI_URL).href}
-    alt={article.cover?.alternativeText}
-    class="w-full h-full object-cover"
-  />
-  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent">
-  </div>
-  <div class="absolute bottom-0 text-white p-6">
-    <div class="flex items-center gap-2 mb-2">
-      <a href={`/${article.category?.slug}`}>
-        <Badge>
-          {article.category?.name ?? "Destacado"}
-        </Badge>
-      </a>
-      <div class="flex items-center text-xs">
-        <Calendar className="mr-1 h-3 w-3" />
-        <time datetime={article.updatedAt}
-          >{new Date(article.updatedAt).toLocaleDateString()}</time
+{
+  article ? (
+    <div class="relative overflow-hidden rounded-lg lg:col-span-2 lg:row-span-2">
+      <img
+        src={new URL(article.cover?.url, STRAPI_URL).href}
+        alt={article.cover?.alternativeText}
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+      <div class="absolute bottom-0 text-white p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <a href={`/${article.category?.slug}`}>
+            <Badge>{article.category?.name ?? "Destacado"}</Badge>
+          </a>
+          <div class="flex items-center text-xs">
+            <Calendar className="mr-1 h-3 w-3" />
+            <time datetime={article.updatedAt}>
+              {new Date(article.updatedAt).toLocaleDateString()}
+            </time>
+          </div>
+        </div>
+        <a
+          href={`/${article.category?.slug}/${article.slug}`}
+          class="hover:underline"
         >
+          <h2 class="mb-2 text-2xl font-bold md:text-3xl">{article.title}</h2>
+        </a>
+        <p class="mb-2 line-clamp-2 text-sm text-gray-200">
+          {article.description}
+        </p>
+        <small class="text-sm font-medium text-secondary">
+          {article.author?.fullName}
+        </small>
       </div>
     </div>
-    <a
-      href={`/${article.category?.slug}/${article.slug}`}
-      class="hover:underline"
-    >
-      <h2 class="mb-2 text-2xl font-bold md:text-3xl">{article.title}</h2>
-    </a>
-    <p class="mb-2 line-clamp-2 text-sm text-gray-200">{article.description}</p>
-    <small class="text-sm font-medium text-secondary"
-      >{article.author?.fullName}</small
-    >
-  </div>
-</div>
+  ) : null
+}
