@@ -1,0 +1,24 @@
+---
+import type { GetRelatedArticlesQuery } from "~/gql/graphql";
+import { STRAPI_URL } from "~/lib/constants";
+
+type Props = {
+  article: GetRelatedArticlesQuery["articles"][0];
+};
+
+const article = Astro.props.article!;
+---
+
+<div class="text-xs">
+  <a
+    href={`/${article.category?.slug}/${article.slug}`}
+    class="flex flex-row gap-2 hover:underline"
+  >
+    <img
+      src={new URL(article.cover?.url, STRAPI_URL).href}
+      alt={article.cover?.alternativeText}
+      class="h-12 w-24 object-cover rounded-md"
+    />
+    <h2>{article.title}</h2>
+  </a>
+</div>

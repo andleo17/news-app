@@ -1,0 +1,64 @@
+---
+import type {
+  GetRelatedArticlesQuery,
+  GetRelatedArticlesQueryVariables,
+} from "~/gql/graphql";
+
+import { client } from "~/lib/apollo-client";
+import { gql } from "@apollo/client/core";
+import MiniNewsCard from "./mini-news-card.astro";
+
+const response = await client.query<
+  GetRelatedArticlesQuery,
+  GetRelatedArticlesQueryVariables
+>({
+  query: gql`
+    query GetRelatedArticles(
+      $articlesFilters: ArticleFiltersInput
+      $articlesPagination: PaginationArg
+      $articlesSort: [String]
+    ) {
+      articles(
+        filters: $articlesFilters
+        pagination: $articlesPagination
+        sort: $articlesSort
+      ) {
+        slug
+        title
+        category {
+          slug
+        }
+        cover {
+          url
+          alternativeText
+        }
+      }
+    }
+  `,
+  variables: {
+    articlesFilters: {
+      updatedAt: {
+        gte: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+      },
+      slug: {
+        ne: Astro.params.slug,
+      },
+    },
+    articlesPagination: {
+      limit: 5,
+    },
+    articlesSort: ["updatedAt:desc"],
+  },
+});
+
+const articles = response?.data?.articles ?? [];
+---
+
+<h2 class="text-lg font-semibold">Artículos relacionados</h2>
+<div class="flex flex-col mt-4 gap-4">
+  {
+    articles
+      .filter((article) => article !== null)
+      .map((article) => <MiniNewsCard article={article} />)
+  }
+</div>

@@ -24,7 +24,9 @@ const article = Astro.props.article!;
         >{new Date(article.updatedAt).toLocaleDateString()}</time
       >
     </div>
-    <Badge variant="secondary">{article.category?.name ?? "Destacado"}</Badge>
+    <a href={`/${article.category?.slug}`}>
+      <Badge variant="secondary">{article.category?.name ?? "Destacado"}</Badge>
+    </a>
   </CardHeader>
   <CardContent>
     <a href={`/${article.category?.slug}/${article.slug}`}>
