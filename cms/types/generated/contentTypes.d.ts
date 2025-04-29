@@ -423,7 +423,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     description: Schema.Attribute.Text &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 80;
+        maxLength: 500;
       }>;
     isFeatured: Schema.Attribute.Boolean &
       Schema.Attribute.Required &

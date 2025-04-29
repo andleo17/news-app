@@ -18,7 +18,7 @@
     },
     "description": {
       "type": "text",
-      "maxLength": 80,
+      "maxLength": 500,
       "required": true
     },
     "slug": {
