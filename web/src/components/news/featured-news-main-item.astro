@@ -10,7 +10,7 @@ import { Calendar } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 
 import { client } from "~/lib/apollo-client";
-import { STRAPI_URL } from "~/lib/constants";
+import { strapiAsset } from "~/lib/utils";
 
 const response = await client.query<
   GetMainArticleQuery,
@@ -65,8 +65,8 @@ const article = response?.data?.articles.at(0) ?? null;
   article ? (
     <div class="relative overflow-hidden rounded-lg lg:col-span-2 lg:row-span-2">
       <img
-        src={new URL(article.cover?.url, STRAPI_URL).href}
-        alt={article.cover?.alternativeText}
+        src={strapiAsset(article.cover.url)}
+        alt={article.cover.alternativeText}
         class="w-full h-full object-cover"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
