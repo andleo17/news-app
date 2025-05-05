@@ -16,13 +16,13 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.11.2",
-    "@strapi/plugin-graphql": "^5.12.4",
-    "@strapi/plugin-users-permissions": "5.11.2",
-    "@strapi/strapi": "5.11.2",
-    "fs-extra": "^10.1.0",
-    "mime-types": "^2.1.35",
-    "pg": "8.8.0",
+    "@strapi/plugin-cloud": "5.12.7",
+    "@strapi/plugin-graphql": "^5.12.7",
+    "@strapi/plugin-users-permissions": "5.12.7",
+    "@strapi/strapi": "5.12.7",
+    "fs-extra": "^11.3.0",
+    "mime-types": "^3.0.1",
+    "pg": "8.15.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.0",
@@ -30,9 +30,9 @@
     "styled-components": "^6.1.17"
   },
   "devDependencies": {
-    "@types/node": "^20.17.30",
+    "@types/node": "^20.17.32",
     "@types/react": "^18.3.20",
-    "@types/react-dom": "^18.3.6",
+    "@types/react-dom": "^18.3.7",
     "typescript": "^5.8.3"
   },
   "engines": {
