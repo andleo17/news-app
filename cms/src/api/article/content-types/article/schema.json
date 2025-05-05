@@ -4,7 +4,7 @@
   "info": {
     "singularName": "article",
     "pluralName": "articles",
-    "displayName": "Article",
+    "displayName": "Artículos",
     "description": "Create your blog content"
   },
   "options": {
@@ -16,25 +16,21 @@
       "type": "string",
       "required": true
     },
-    "description": {
-      "type": "text",
-      "maxLength": 500,
-      "required": true
-    },
     "slug": {
       "type": "uid",
       "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 500,
       "required": true
     },
     "cover": {
       "type": "media",
       "multiple": false,
       "required": true,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos"
-      ]
+      "allowedTypes": ["images", "files", "videos"]
     },
     "author": {
       "type": "relation",
@@ -42,20 +38,17 @@
       "target": "api::author.author",
       "inversedBy": "articles"
     },
+    "source": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::source.source",
+      "inversedBy": "articulos"
+    },
     "category": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::category.category",
       "inversedBy": "articles"
-    },
-    "blocks": {
-      "type": "dynamiczone",
-      "components": [
-        "shared.media",
-        "shared.quote",
-        "shared.rich-text",
-        "shared.slider"
-      ]
     },
     "subcategory": {
       "type": "relation",
@@ -72,6 +65,15 @@
       "type": "boolean",
       "default": false,
       "required": true
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "shared.media",
+        "shared.quote",
+        "shared.rich-text",
+        "shared.slider"
+      ]
     }
   }
 }
