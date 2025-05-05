@@ -1,6 +1,9 @@
 ---
 import type { GetRelatedArticlesQuery } from "~/gql/graphql";
-import { STRAPI_URL } from "~/lib/constants";
+
+import LongText from "~/components/lib/long-text.astro";
+
+import { strapiAsset } from "~/lib/utils";
 
 type Props = {
   article: GetRelatedArticlesQuery["articles"][0];
@@ -9,16 +12,15 @@ type Props = {
 const article = Astro.props.article!;
 ---
 
-<div class="text-xs">
-  <a
-    href={`/${article.category?.slug}/${article.slug}`}
-    class="flex flex-row gap-2 hover:underline"
-  >
-    <img
-      src={new URL(article.cover?.url, STRAPI_URL).href}
-      alt={article.cover?.alternativeText}
-      class="h-12 w-24 object-cover rounded-md"
-    />
-    <h2>{article.title}</h2>
+<a class="col-span-1" href={`/${article.category?.slug}/${article.slug}`}>
+  <img
+    src={strapiAsset(article.cover.url)}
+    alt={article.cover.alternativeText}
+    class="w-96 h-16 object-cover rounded-md"
+  />
+</a>
+<h3 class="col-span-2 text-xs hover:underline">
+  <a href={`/${article.category?.slug}/${article.slug}`}>
+    <LongText text={article.title} />
   </a>
-</div>
+</h3>

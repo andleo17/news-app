@@ -1,0 +1,17 @@
+---
+const LENGTH_LIMIT = 120;
+
+type Props = {
+  text: string;
+  limit?: number;
+};
+
+const { text, limit = LENGTH_LIMIT } = Astro.props;
+
+const isTruncated = text.length > limit;
+const displayedText = isTruncated
+  ? text.slice(0, text.lastIndexOf(" ", limit)).trim() + "..."
+  : text;
+---
+
+<span title={text}>{displayedText}</span>

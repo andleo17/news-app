@@ -4,8 +4,10 @@ import type {
   GetRelatedArticlesQueryVariables,
 } from "~/gql/graphql";
 
-import { client } from "~/lib/apollo-client";
 import { gql } from "@apollo/client/core";
+
+import { client } from "~/lib/apollo-client";
+
 import MiniNewsCard from "./mini-news-card.astro";
 
 const response = await client.query<
@@ -55,10 +57,16 @@ const articles = response?.data?.articles ?? [];
 ---
 
 <h2 class="text-lg font-semibold">Artículos relacionados</h2>
-<div class="flex flex-col mt-4 gap-4">
+<div class="grid grid-cols-3 mt-4 gap-2">
   {
-    articles
-      .filter((article) => article !== null)
-      .map((article) => <MiniNewsCard article={article} />)
+    articles.length === 0 ? (
+      <tr class="text-center text-sm text-gray-500">
+        No hay artículos relacionados
+      </tr>
+    ) : (
+      articles
+        .filter((article) => article !== null)
+        .map((article) => <MiniNewsCard article={article} />)
+    )
   }
 </div>
