@@ -3,8 +3,10 @@ import type { GetArticlesQuery } from "~/gql/graphql";
 
 import { Calendar } from "lucide-react";
 
-import { Card, CardContent, CardHeader } from "~/components/ui/card";
 import { Badge } from "~/components/ui/badge";
+import Card from "~/components//ui/astro/card/card.astro";
+import CardHeader from "~/components//ui/astro/card/card-header.astro";
+import CardContent from "~/components//ui/astro/card/card-content.astro";
 
 import { strapiAsset } from "~/lib/utils";
 
@@ -16,7 +18,7 @@ const article = Astro.props.article!;
 ---
 
 <Card>
-  <CardHeader className="flex flex-row items-center justify-between">
+  <CardHeader class="flex flex-row items-center justify-between">
     <div class="flex flex-row items-center gap-2">
       <Calendar className="h-4 w-4" />
       <time
