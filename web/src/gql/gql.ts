@@ -14,6 +14,7 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n    query GetAds($adsFilters: AdFiltersInput, $adsSort: [String]) {\n      ads(filters: $adsFilters, sort: $adsSort) {\n        name\n        url\n        banner {\n          name\n          alternativeText\n          url\n        }\n      }\n    }\n  ": typeof types.GetAdsDocument,
     "\n    query GetCategories {\n      categories {\n        slug\n        name\n      }\n    }\n  ": typeof types.GetCategoriesDocument,
     "\n    query GetMainArticle(\n      $articlesFilters: ArticleFiltersInput\n      $articlesPagination: PaginationArg\n      $articlesSort: [String]\n    ) {\n      articles(\n        filters: $articlesFilters\n        pagination: $articlesPagination\n        sort: $articlesSort\n      ) {\n        slug\n        title\n        description\n        updatedAt\n        category {\n          slug\n          name\n        }\n        author {\n          fullName\n        }\n        cover {\n          url\n          alternativeText\n          caption\n        }\n      }\n    }\n  ": typeof types.GetMainArticleDocument,
     "\n    query GetFeaturedArticles(\n      $articlesFilters: ArticleFiltersInput\n      $articlesPagination: PaginationArg\n      $articlesSort: [String]\n    ) {\n      articles(\n        filters: $articlesFilters\n        pagination: $articlesPagination\n        sort: $articlesSort\n      ) {\n        slug\n        title\n        updatedAt\n        category {\n          slug\n          name\n        }\n        cover {\n          url\n          alternativeText\n        }\n      }\n    }\n  ": typeof types.GetFeaturedArticlesDocument,
@@ -24,6 +25,7 @@ type Documents = {
     "\n    query GetArticles(\n      $articlesFilters: ArticleFiltersInput\n      $articlesPagination: PaginationArg\n      $articlesSort: [String]\n    ) {\n      articles(\n        filters: $articlesFilters\n        pagination: $articlesPagination\n        sort: $articlesSort\n      ) {\n        slug\n        title\n        updatedAt\n        category {\n          slug\n          name\n        }\n        cover {\n          url\n          alternativeText\n        }\n      }\n    }\n  ": typeof types.GetArticlesDocument,
 };
 const documents: Documents = {
+    "\n    query GetAds($adsFilters: AdFiltersInput, $adsSort: [String]) {\n      ads(filters: $adsFilters, sort: $adsSort) {\n        name\n        url\n        banner {\n          name\n          alternativeText\n          url\n        }\n      }\n    }\n  ": types.GetAdsDocument,
     "\n    query GetCategories {\n      categories {\n        slug\n        name\n      }\n    }\n  ": types.GetCategoriesDocument,
     "\n    query GetMainArticle(\n      $articlesFilters: ArticleFiltersInput\n      $articlesPagination: PaginationArg\n      $articlesSort: [String]\n    ) {\n      articles(\n        filters: $articlesFilters\n        pagination: $articlesPagination\n        sort: $articlesSort\n      ) {\n        slug\n        title\n        description\n        updatedAt\n        category {\n          slug\n          name\n        }\n        author {\n          fullName\n        }\n        cover {\n          url\n          alternativeText\n          caption\n        }\n      }\n    }\n  ": types.GetMainArticleDocument,
     "\n    query GetFeaturedArticles(\n      $articlesFilters: ArticleFiltersInput\n      $articlesPagination: PaginationArg\n      $articlesSort: [String]\n    ) {\n      articles(\n        filters: $articlesFilters\n        pagination: $articlesPagination\n        sort: $articlesSort\n      ) {\n        slug\n        title\n        updatedAt\n        category {\n          slug\n          name\n        }\n        cover {\n          url\n          alternativeText\n        }\n      }\n    }\n  ": types.GetFeaturedArticlesDocument,
@@ -48,6 +50,10 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    query GetAds($adsFilters: AdFiltersInput, $adsSort: [String]) {\n      ads(filters: $adsFilters, sort: $adsSort) {\n        name\n        url\n        banner {\n          name\n          alternativeText\n          url\n        }\n      }\n    }\n  "): (typeof documents)["\n    query GetAds($adsFilters: AdFiltersInput, $adsSort: [String]) {\n      ads(filters: $adsFilters, sort: $adsSort) {\n        name\n        url\n        banner {\n          name\n          alternativeText\n          url\n        }\n      }\n    }\n  "];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -19,7 +19,7 @@ export function NavMenu({ items }: Props) {
           .filter((item) => item !== null)
           .map((item) => (
             <NavigationMenuItem key={item.slug}>
-              <NavigationMenuLink href={`/${item.slug}`}>
+              <NavigationMenuLink href={`/${item.slug}`} className="font-bold">
                 {item.name}
               </NavigationMenuLink>
             </NavigationMenuItem>
