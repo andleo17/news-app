@@ -19,7 +19,7 @@ const { title } = Astro.props;
 const response = await client.query<GetCategoriesQuery>({
   query: gql`
     query GetCategories {
-      categories {
+      categories(pagination: { limit: 20 }) {
         slug
         name
       }
