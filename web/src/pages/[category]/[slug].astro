@@ -13,6 +13,8 @@ import { CarouselWrapper } from "~/components/carousel-wrapper";
 import { client } from "~/lib/apollo-client";
 import { strapiAsset } from "~/lib/utils";
 
+export const prerender = false;
+
 const { slug } = Astro.params;
 
 const response = await client.query<GetArticleQuery, GetArticleQueryVariables>({

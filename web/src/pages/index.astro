@@ -13,6 +13,8 @@ import NewsCard from "~/components/news/news-card.astro";
 
 import { client } from "~/lib/apollo-client";
 
+export const prerender = false;
+
 const response = await client.query<
   GetArticlesQuery,
   GetArticlesQueryVariables
