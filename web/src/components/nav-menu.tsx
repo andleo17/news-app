@@ -14,7 +14,7 @@ type Props = {
 export function NavMenu({ items }: Props) {
   return (
     <NavigationMenu>
-      <NavigationMenuList className="flex items-center justify-center gap-2 flex-wrap">
+      <NavigationMenuList className="flex items-center justify-center flex-wrap">
         {items
           .filter((item) => item !== null)
           .map((item) => (

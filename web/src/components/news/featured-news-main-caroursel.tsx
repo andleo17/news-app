@@ -54,7 +54,7 @@ function FeaturedNewsMainCarousel({ articles }: FeaturedNewsMainCarouselProps) {
                     href={`/${article.category?.slug}/${article.slug}`}
                     className="hover:underline"
                   >
-                    <h2 className="mb-2 text-2xl font-bold md:text-3xl">
+                    <h2 className="mb-2 text-2xl leading-none font-bold md:text-3xl">
                       {article.title}
                     </h2>
                   </a>
@@ -69,7 +69,7 @@ function FeaturedNewsMainCarousel({ articles }: FeaturedNewsMainCarouselProps) {
             </CarouselItem>
           ))}
       </CarouselContent>
-      <div className="absolute z-50 top-0 bottom-0 right-0 left-auto flex flex-col justify-center gap-2 mr-4">
+      <div className="hidden absolute top-0 bottom-0 right-0 left-auto flex-col justify-center gap-2 mr-4 sm:flex">
         <CarouselPrevious className="static translate-none" />
         <CarouselNext className="static translate-none" />
       </div>

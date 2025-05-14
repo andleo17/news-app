@@ -1,49 +1,60 @@
 ---
-import type { GetFeaturedArticlesQuery } from "~/gql/graphql";
+import type {
+  GetFeaturedArticlesQuery,
+  GetFeaturedArticlesQueryVariables,
+} from "~/gql/graphql";
 
-import { Calendar } from "lucide-react";
+import { gql } from "@apollo/client/core";
 
-import { Badge } from "~/components/ui/badge";
+import { client } from "~/lib/apollo-client";
 
-import { strapiAsset } from "~/lib/utils";
+import { FeaturedNewsCarousel } from "./featured-news-carousel";
 
-type Props = {
-  article: GetFeaturedArticlesQuery["articles"][0];
-};
+const response = await client.query<
+  GetFeaturedArticlesQuery,
+  GetFeaturedArticlesQueryVariables
+>({
+  query: gql`
+    query GetFeaturedArticles(
+      $articlesFilters: ArticleFiltersInput
+      $articlesPagination: PaginationArg
+      $articlesSort: [String]
+    ) {
+      articles(
+        filters: $articlesFilters
+        pagination: $articlesPagination
+        sort: $articlesSort
+      ) {
+        slug
+        title
+        updatedAt
+        category {
+          slug
+          name
+        }
+        cover {
+          url
+          alternativeText
+        }
+      }
+    }
+  `,
+  variables: {
+    articlesFilters: {
+      updatedAt: {
+        gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+      },
+      isFeatured: { eq: true },
+      isMain: { eq: false },
+    },
+    articlesPagination: { limit: 5 },
+    articlesSort: ["updatedAt:desc"],
+  },
+});
 
-const article = Astro.props.article!;
+const data = response?.data?.articles ?? [];
 ---
 
-<div class="relative overflow-hidden rounded-lg">
-  <img
-    src={strapiAsset(article.cover.url)}
-    alt={article.cover.alternativeText}
-    class="w-full object-cover"
-  />
-  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent">
-  </div>
-  <div class="absolute bottom-0 text-white p-4">
-    <div class="flex items-center gap-2 mb-1">
-      <a href={`/${article.category?.slug}`}>
-        <Badge
-          variant="outline"
-          className="text-primary-foreground border-primary-foreground"
-        >
-          {article.category?.name ?? "Destacado"}
-        </Badge>
-      </a>
-      <div class="flex items-center text-xs">
-        <Calendar className="mr-1 h-3 w-3" />
-        <time datetime={article.updatedAt}>
-          {new Date(article.updatedAt).toLocaleDateString()}
-        </time>
-      </div>
-    </div>
-    <a
-      href={`/${article.category?.slug}/${article.slug}`}
-      class="hover:underline"
-    >
-      <h3 class="font-bold">{article.title}</h3>
-    </a>
-  </div>
+<div class="overflow-hidden rounded-lg lg:h-64">
+  <FeaturedNewsCarousel client:load articles={data} />
 </div>

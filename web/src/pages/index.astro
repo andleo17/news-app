@@ -10,7 +10,6 @@ import Layout from "~/layouts/Layout.astro";
 
 import FeaturedNews from "~/components/news/featured-news.astro";
 import NewsCard from "~/components/news/news-card.astro";
-import Ads from "~/components/ads.astro";
 
 import { client } from "~/lib/apollo-client";
 
@@ -73,30 +72,27 @@ const data = Object.groupBy(
     </div>
   </aside>
   <main class="container max-w-7xl mx-auto px-4 mt-4 lg:px-0">
+    <h2 class="mt-6 text-2xl font-bold tracking-tight">Últimas Noticias</h2>
     <FeaturedNews />
-    <section class="mt-6">
-      <h2 class="text-2xl font-bold tracking-tight">Últimas Noticias</h2>
-      <div class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {
-          Object.entries(data)
-            .filter(([slug]) => slug !== "destacado")
-            .map(([categorySlug, articles]) => (
-              <div class="mt-4 col-span-1 md:col-span-2">
-                <a href={`/${categorySlug}`}>
-                  <h3 class="text-xl font-bold">
-                    {articles?.at(0)?.category?.name}
-                  </h3>
-                </a>
-                <div class="grid gap-4 grid-cols-1 md:grid-cols-2 mt-4">
-                  {articles?.map((article) => (
-                    <NewsCard article={article} />
-                  ))}
-                </div>
+    {
+      Object.entries(data)
+        .filter(([slug]) => slug !== "destacado")
+        .map(([categorySlug, articles]) => (
+          <section class="mt-6">
+            <div class="mt-4">
+              <a href={`/${categorySlug}`}>
+                <h3 class="text-xl font-bold">
+                  {articles?.at(0)?.category?.name}
+                </h3>
+              </a>
+              <div class="grid mt-4 gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
+                {articles?.map((article) => (
+                  <NewsCard article={article} />
+                ))}
               </div>
-            ))
-        }
-        <Ads />
-      </div>
-    </section>
+            </div>
+          </section>
+        ))
+    }
   </main>
 </Layout>

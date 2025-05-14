@@ -1,0 +1,41 @@
+---
+import type { GetAdsQuery, GetAdsQueryVariables } from "~/gql/graphql";
+
+import { gql } from "@apollo/client/core";
+
+import { client } from "~/lib/apollo-client";
+import { AdBannerCarousel } from "./ad-banner-carousel";
+
+const now = new Date().toISOString();
+
+const response = await client.query<GetAdsQuery, GetAdsQueryVariables>({
+  query: gql`
+    query GetAds($adsFilters: AdFiltersInput, $adsSort: [String]) {
+      ads(filters: $adsFilters, sort: $adsSort) {
+        name
+        url
+        banner {
+          name
+          alternativeText
+          url
+          ext
+        }
+      }
+    }
+  `,
+  variables: {
+    adsFilters: {
+      isActive: { eq: true },
+      validFrom: { lte: now },
+      validUntil: { gte: now },
+    },
+    adsSort: ["weight:desc"],
+  },
+});
+
+const data = response?.data?.ads ?? [];
+---
+
+<aside class="overflow-hidden rounded-lg lg:h-64">
+  <AdBannerCarousel client:load ads={data} />
+</aside>
