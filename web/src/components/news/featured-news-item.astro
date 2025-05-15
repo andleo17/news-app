@@ -10,6 +10,9 @@ import { client } from "~/lib/apollo-client";
 
 import { FeaturedNewsCarousel } from "./featured-news-carousel";
 
+const date = new Date();
+date.setDate(date.getDate() - 7);
+
 const response = await client.query<
   GetFeaturedArticlesQuery,
   GetFeaturedArticlesQueryVariables
@@ -41,14 +44,12 @@ const response = await client.query<
   `,
   variables: {
     articlesFilters: {
-      updatedAt: {
-        gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-      },
+      publishedAt: { gte: date.toISOString() },
       isFeatured: { eq: true },
       isMain: { eq: false },
     },
-    articlesPagination: { limit: 5 },
-    articlesSort: ["updatedAt:desc"],
+    articlesPagination: { limit: 20 },
+    articlesSort: ["publishedAt:desc"],
   },
 });
 

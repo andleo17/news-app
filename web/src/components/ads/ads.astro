@@ -10,8 +10,12 @@ const now = new Date().toISOString();
 
 const response = await client.query<GetAdsQuery, GetAdsQueryVariables>({
   query: gql`
-    query GetAds($adsFilters: AdFiltersInput, $adsSort: [String]) {
-      ads(filters: $adsFilters, sort: $adsSort) {
+    query GetAds(
+      $adsFilters: AdFiltersInput
+      $adsPagination: PaginationArg
+      $adsSort: [String]
+    ) {
+      ads(filters: $adsFilters, pagination: $adsPagination, sort: $adsSort) {
         name
         url
         banner {
@@ -29,6 +33,7 @@ const response = await client.query<GetAdsQuery, GetAdsQueryVariables>({
       validFrom: { lte: now },
       validUntil: { gte: now },
     },
+    adsPagination: { limit: 100 },
     adsSort: ["weight:desc"],
   },
 });
