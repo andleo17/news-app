@@ -48,7 +48,7 @@ const response = await client.query<
       isFeatured: { eq: true },
       isMain: { eq: false },
     },
-    articlesPagination: { limit: 20 },
+    articlesPagination: { limit: 100 },
     articlesSort: ["publishedAt:desc"],
   },
 });

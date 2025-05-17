@@ -52,7 +52,7 @@ const response = await client.query<
       publishedAt: { gte: date.toISOString() },
       isMain: { eq: true },
     },
-    articlesPagination: { limit: 20 },
+    articlesPagination: { limit: 100 },
     articlesSort: ["publishedAt:desc"],
   },
 });
